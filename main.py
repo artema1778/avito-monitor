@@ -45,14 +45,19 @@ def _int_env(name: str, default: int) -> int:
 # BOT_TOKEN на Bothost подставляется автоматически из настроек бота.
 BOT_TOKEN = (os.getenv("BOT_TOKEN") or os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
 OWNER_CHAT_ID = _int_env("OWNER_CHAT_ID", 0)
+
+# --- Настройки поиска -------------------------------------------------------
+# Значения по умолчанию заданы В КОДЕ, т.к. на бесплатном тарифе Bothost
+# переменные окружения недоступны. Меняешь тут и заливаешь новый код на GitHub.
+# Если переменная окружения задана — она важнее этих значений.
 QUERY = (os.getenv("QUERY") or "iphone 11").strip()
-MIN_PRICE = _int_env("MIN_PRICE", 0)
-MAX_PRICE = _int_env("MAX_PRICE", 999999)
+MIN_PRICE = _int_env("MIN_PRICE", 2000)
+MAX_PRICE = _int_env("MAX_PRICE", 7000)
 REGION = (os.getenv("REGION") or "").strip()
 POLL_SECONDS = max(15, _int_env("POLL_SECONDS", 30))
 PROXY_URL = (os.getenv("PROXY_URL") or "").strip() or None
-# Рыночная цена такого же телефона: нужна, чтобы писать «выгодно, +5500 ₽».
-MARKET_PRICE = _int_env("MARKET_PRICE", 0)
+# Рыночная цена такого же телефона: чтобы писать «выгодно, +5500 ₽».
+MARKET_PRICE = _int_env("MARKET_PRICE", 8500)
 
 
 def _db_path() -> Path:
